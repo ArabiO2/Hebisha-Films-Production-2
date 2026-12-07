@@ -1,7 +1,5 @@
-
 import { useState } from "react";
 import "../css/header.css";
-// import logo from "../imgs/logo.jpg";
 import vid from "../imgs/vid.mp4";
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
