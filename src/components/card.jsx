@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import "../css/card.css";
 
 import { useState, useEffect } from "react";
@@ -107,3 +108,48 @@ function ProductsGrid() {
 }
 
 export default ProductsGrid;
+=======
+import "../css/card.css";
+
+function Card({ title, img, release, vote, overview, id }) {
+  return (
+    <>
+      <div className="card">
+        <span
+          style={{
+            padding: "15px",
+            background: "#000",
+            borderRadius: "10px",
+            zIndex: "10",
+            position: "absolute",
+            left: "5px",
+            top: "5px",
+            color: "#f00",
+            fontFamily: '"alg"',
+          }}
+        >
+          #{id}
+        </span>
+        <div className="image">
+          <img src={img} alt={title} />
+        </div>
+        <div className="info">
+          <p>
+            <span>{title}</span>
+          </p>
+          <p>
+            <span>{release}</span>
+          </p>
+          <p>
+            <span>Vote: {vote}</span>
+          </p>
+          {/* <p>
+            <span>{overview}</span>
+          </p> */}
+        </div>
+      </div>
+    </>
+  );
+}
+export default Card;
+>>>>>>> 3fc23df (Configure Vite base and GitHub Pages workflow)
