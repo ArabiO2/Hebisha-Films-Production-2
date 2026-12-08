@@ -33,6 +33,7 @@ function Span({ category, onSelect, isActive }) {
         border: "1px solid #f00",
         padding: "4px 10px",
         borderRadius: "6px",
+        fontFamily: "cursive",
       }}
     >
       {category}
@@ -67,43 +68,6 @@ function Menu({ opened, selectedColor, onSelectColor }) {
     </div>
   );
 }
-
-// function Card({ id, overview, title, img, vote, release, colo }) {
-//   return (
-//     <div
-//       className="card"
-//       style={{
-//         backgroundColor: colo || "#f00",
-//       }}
-//     >
-//       <span
-//         style={{
-//           padding: "10px",
-//           background: "#000",
-//           borderRadius: "10px",
-//           zIndex: "10",
-//           position: "absolute",
-//           left: "5px",
-//           top: "5px",
-//           color: "#fff",
-//           fontSize: "12px",
-//         }}
-//       >
-//         #{id} | ⭐ {vote}
-//       </span>
-
-//       <div className="image">
-//         {img ? <img src={img} alt={title} /> : <p>لا توجد صورة</p>}
-//       </div>
-
-//       <div className="info">
-//         <h3>{title}</h3>
-//         <p>{overview}</p>
-//         <small>{release}</small>
-//       </div>
-//     </div>
-//   );
-// }
 
 function App() {
   const [films, setFilms] = useState([]);
