@@ -17,7 +17,11 @@ header {
   width: 100%;
   border-bottom: 2px solid red;
   padding: 5px;
+  position: sticky;
+  top: 0;
   margin-bottom: 10px;
+  z-index: 100;
+  backdrop-filter: blur(10px);
 }
 header .cont {
   width: 89%;
