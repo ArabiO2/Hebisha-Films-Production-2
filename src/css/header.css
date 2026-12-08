@@ -14,7 +14,6 @@
   user-select: none;
 }
 header {
-  width: 100%;
   border-bottom: 2px solid red;
   padding: 5px;
   position: sticky;
