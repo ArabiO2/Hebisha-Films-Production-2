@@ -1,9 +1,14 @@
 import "../css/card.css";
 
-function Card({ title, img, release, vote, overview, id }) {
+function Card({ title, img, release, vote, overview, id, colo }) {
   return (
     <>
-      <div className="card">
+      <div
+        className="card"
+        style={{
+          backgroundColor: colo,
+        }}
+      >
         <span
           style={{
             padding: "15px",

@@ -42,12 +42,23 @@ function App() {
       const data = await res.json();
 
       let filmsArr = data.results;
-      setFilms(filmsArr);
-      setNum(filmsArr.length);
-      console.log(num);
+      filmsArr.shift();
+      let filtered = filmsArr.filter((i) => {
+        return (
+          i.title !== "You Can See Everything" &&
+          i.title !== "The Gallerist" &&
+          i.title !== "scene" &&
+          i.title !== "Hope" &&
+          i.title !== "Scene"
+        );
+      });
+
+      setFilms(filtered);
+      setNum(filtered.length);
     }
     addFilms();
   }, []);
+
   return (
     <>
       <Header />
@@ -67,6 +78,7 @@ function App() {
             }
             vote={film.vote_average}
             release={film.release_date}
+            colo={localStorage.getItem("color")}
           />
         ))}
       </div>
