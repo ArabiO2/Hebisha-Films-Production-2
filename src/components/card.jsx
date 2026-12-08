@@ -1,6 +1,6 @@
 import "../css/card.css";
 
-function Card({ title, img, release, vote, overview, id, colo }) {
+function Card({ title, img, release, vote, id, colo }) {
   return (
     <>
       <div
@@ -19,7 +19,7 @@ function Card({ title, img, release, vote, overview, id, colo }) {
             left: "5px",
             top: "5px",
             color: "#f00",
-            fontFamily: '"alg"',
+            fontFamily: "alg",
           }}
         >
           #{id}
@@ -29,13 +29,13 @@ function Card({ title, img, release, vote, overview, id, colo }) {
         </div>
         <div className="info">
           <p>
-            <span>{title}</span>
+            <span style={{ color: "#0f0" }}>{title}</span>
           </p>
           <p>
             <span>{release}</span>
           </p>
           <p>
-            <span>Vote: {vote}</span>
+            <span>Vote: {vote} ⭐</span>
           </p>
           {/* <p>
             <span>{overview}</span>

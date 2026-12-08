@@ -28,6 +28,9 @@
   border-radius: 10px;
   position: relative;
 }
+.cards .card > span {
+  font-family: "alg";
+}
 .cards .card .image {
   width: 100%;
 }

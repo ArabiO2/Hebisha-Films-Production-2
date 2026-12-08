@@ -93,3 +93,28 @@ body {
   border: 2px solid currentColor;
   border-radius: 50px;
 }
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: max-content;
+  padding: 20px;
+  background: #373232;
+  border-bottom-right-radius: 20px;
+  border-top-right-radius: 20px;
+  position: fixed;
+  z-index: 101;
+  top: 130px;
+  transform: translateX(-110px);
+}
+.opened {
+  transform: translateX(0);
+}
+.menu button {
+  padding: 10px;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  cursor: pointer;
+  height: 50px;
+}

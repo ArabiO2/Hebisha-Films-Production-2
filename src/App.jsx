@@ -1,7 +1,17 @@
 import "./css/App.css";
-import Card from "./components/card.jsx";
 import Header from "./components/header.jsx";
 import { useState, useEffect } from "react";
+import Card from "./components/card.jsx";
+
+const COLORS = ["#0f0", "#f00", "#00f", "purple"];
+
+const EXCLUDED_TITLES = new Set([
+  "You Can See Everything",
+  "The Gallerist",
+  "scene",
+  "Hope",
+  "Scene",
+]);
 
 function Wel() {
   return (
@@ -21,9 +31,8 @@ function Span({ category, onSelect, isActive }) {
         background: isActive ? "#f00" : "transparent",
         color: isActive ? "#000" : "#f00",
         border: "1px solid #f00",
-        padding: "10px",
+        padding: "4px 10px",
         borderRadius: "6px",
-        fontFamily: "cursive",
       }}
     >
       {category}
@@ -31,19 +40,80 @@ function Span({ category, onSelect, isActive }) {
   );
 }
 
-const EXCLUDED_TITLES = new Set([
-  "You Can See Everything",
-  "The Gallerist",
-  "scene",
-  "Hope",
-  "Scene",
-]);
+function Menu({ opened, selectedColor, onSelectColor }) {
+  function switchColors(e) {
+    const chosenColor = e.currentTarget.dataset.color;
+    if (!chosenColor) return;
+
+    localStorage.setItem("color", chosenColor);
+    onSelectColor(chosenColor);
+  }
+
+  return (
+    <div className={opened ? "menu opened" : "menu"}>
+      {COLORS.map((hex) => (
+        <button
+          key={hex}
+          type="button"
+          data-color={hex}
+          onClick={switchColors}
+          aria-label={`Select color ${hex}`}
+          style={{
+            backgroundColor: hex,
+            border: selectedColor === hex ? "3px solid #fff" : "1px solid #000",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+// function Card({ id, overview, title, img, vote, release, colo }) {
+//   return (
+//     <div
+//       className="card"
+//       style={{
+//         backgroundColor: colo || "#f00",
+//       }}
+//     >
+//       <span
+//         style={{
+//           padding: "10px",
+//           background: "#000",
+//           borderRadius: "10px",
+//           zIndex: "10",
+//           position: "absolute",
+//           left: "5px",
+//           top: "5px",
+//           color: "#fff",
+//           fontSize: "12px",
+//         }}
+//       >
+//         #{id} | ⭐ {vote}
+//       </span>
+
+//       <div className="image">
+//         {img ? <img src={img} alt={title} /> : <p>لا توجد صورة</p>}
+//       </div>
+
+//       <div className="info">
+//         <h3>{title}</h3>
+//         <p>{overview}</p>
+//         <small>{release}</small>
+//       </div>
+//     </div>
+//   );
+// }
 
 function App() {
   const [films, setFilms] = useState([]);
   const [meals, setMeals] = useState([]);
   const [areas, setAreas] = useState([]);
   const [selectedArea, setSelectedArea] = useState("All");
+  const [menuOpened, setMenuOpened] = useState(true);
+  const [cardColor, setCardColor] = useState(
+    () => localStorage.getItem("color") || "#f00",
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -111,12 +181,46 @@ function App() {
       ? meals
       : meals.filter((meal) => meal.strArea === selectedArea);
 
-  const savedColor = localStorage.getItem("color");
-
   return (
     <>
       <Header />
       <Wel />
+
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          gap: "10px",
+          margin: "10px 0",
+        }}
+      >
+        <button
+          type="button"
+          style={{
+            position: "fixed",
+            top: "91px",
+            left: "0px",
+            background: "#373232",
+            padding: "10px",
+            color: "#fff",
+            fontWeight: "bold",
+            borderBottomRightRadius: "10px",
+            borderTopRightRadius: "10px",
+            zIndex: "110",
+            border: "none",
+            cursor: "pointer",
+          }}
+          onClick={() => setMenuOpened((prev) => !prev)}
+        >
+          {menuOpened ? "→" : "←"}
+        </button>
+      </div>
+
+      <Menu
+        opened={menuOpened}
+        selectedColor={cardColor}
+        onSelectColor={setCardColor}
+      />
 
       {loading && <p style={{ textAlign: "center" }}>جاري التحميل...</p>}
       {error && <p style={{ textAlign: "center", color: "#f00" }}>{error}</p>}
@@ -135,9 +239,10 @@ function App() {
             }
             vote={film.vote_average}
             release={film.release_date}
-            colo={savedColor}
+            colo={cardColor}
           />
         ))}
+
         <div
           className="spans"
           style={{
@@ -169,7 +274,7 @@ function App() {
             key={meal.idMeal}
             className="card"
             style={{
-              backgroundColor: "#f00",
+              backgroundColor: cardColor,
             }}
           >
             <span
@@ -182,7 +287,7 @@ function App() {
                 left: "5px",
                 top: "5px",
                 color: "#f00",
-                fontFamily: '"alg"',
+                fontFamily: "alg",
               }}
             >
               #{meal.idMeal}
