@@ -121,32 +121,6 @@ function App() {
       {loading && <p style={{ textAlign: "center" }}>جاري التحميل...</p>}
       {error && <p style={{ textAlign: "center", color: "#f00" }}>{error}</p>}
 
-      <div
-        className="spans"
-        style={{
-          padding: "20px",
-          color: "#f00",
-          display: "flex",
-          justifyContent: "center",
-          flexWrap: "wrap",
-          gap: "10px",
-        }}
-      >
-        <Span
-          category="All"
-          isActive={selectedArea === "All"}
-          onSelect={setSelectedArea}
-        />
-        {areas.map((area) => (
-          <Span
-            key={area}
-            category={area}
-            isActive={selectedArea === area}
-            onSelect={setSelectedArea}
-          />
-        ))}
-      </div>
-
       <div className="cards">
         {films.map((film) => (
           <Card
@@ -164,6 +138,31 @@ function App() {
             colo={savedColor}
           />
         ))}
+        <div
+          className="spans"
+          style={{
+            padding: "20px",
+            color: "#f00",
+            display: "flex",
+            justifyContent: "center",
+            flexWrap: "wrap",
+            gap: "10px",
+          }}
+        >
+          <Span
+            category="All"
+            isActive={selectedArea === "All"}
+            onSelect={setSelectedArea}
+          />
+          {areas.map((area) => (
+            <Span
+              key={area}
+              category={area}
+              isActive={selectedArea === area}
+              onSelect={setSelectedArea}
+            />
+          ))}
+        </div>
 
         {visibleMeals.map((meal) => (
           <div
