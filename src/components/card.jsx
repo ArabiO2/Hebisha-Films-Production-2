@@ -1,6 +1,7 @@
 import "../css/card.css";
-
-function Card({ title, img, release, vote, id, colo, overviewShow, overview }) {
+import { useState } from "react";
+function Card({ title, img, release, vote, id, colo, overview }) {
+  const [overShow, setOverShow] = useState(false);
   return (
     <>
       <div
@@ -25,7 +26,13 @@ function Card({ title, img, release, vote, id, colo, overviewShow, overview }) {
           #{id}
         </span>
         <div className="image">
-          <img src={img} alt={title} />
+          <img
+            src={img}
+            alt={title}
+            onClick={() => {
+              setOverShow((prev) => !prev);
+            }}
+          />
         </div>
         <div className="info">
           <p>
@@ -37,12 +44,18 @@ function Card({ title, img, release, vote, id, colo, overviewShow, overview }) {
           <p>
             <span>Vote: {vote} ⭐</span>
           </p>
-          {overviewShow ? (
+          {overShow ? (
             <p>
               <span>{overview}</span>
             </p>
           ) : (
-            <p>⏔</p>
+            <p
+              onClick={() => {
+                setOverShow((prev) => !prev);
+              }}
+            >
+              ⏔
+            </p>
           )}
         </div>
       </div>

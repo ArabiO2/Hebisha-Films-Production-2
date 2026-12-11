@@ -141,8 +141,6 @@ function App() {
     };
   }, []);
 
-  const [overShow, setOverShow] = useState(false);
-
   const visibleMeals =
     selectedArea === "All"
       ? meals
@@ -179,8 +177,6 @@ function App() {
           }}
           onClick={() => {
             setMenuOpened((prev) => !prev);
-            setOverShow((prev) => !prev);
-            console.log(overShow);
           }}
         >
           <span>{menuOpened ? "←" : "→"}</span>
@@ -218,7 +214,6 @@ function App() {
             id={film.id}
             overview={film.overview}
             title={film.title}
-            overviewShow={overShow}
             img={
               film.backdrop_path
                 ? `https://image.tmdb.org/t/p/w500${film.backdrop_path}`
