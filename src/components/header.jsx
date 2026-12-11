@@ -10,7 +10,7 @@ export default function Header({ colo }) {
   return (
     <header style={{ borderBottom: `2px solid ${colo}` }}>
       <div className="cont">
-        <span className="toggle-menu" onClick={toggle}>
+        <span className="toggle-menu" onClick={toggle} style={{ color: colo }}>
           #
         </span>
         <div className="logo">

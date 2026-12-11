@@ -182,7 +182,7 @@ function App() {
             console.log(overShow);
           }}
         >
-          {menuOpened ? "←" : "→"}
+          <span>{menuOpened ? "←" : "→"}</span>
         </button>
       </div>
 

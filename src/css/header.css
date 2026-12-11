@@ -90,7 +90,6 @@ header .cont .links span:hover {
   .toggle-menu {
     position: absolute;
     right: 1px;
-    color: #00f;
     padding: 10px !important   ;
     border: 2px solid !important   ;
     top: 60% !important  ;
