@@ -3,7 +3,7 @@ import Header from "./components/header.jsx";
 import { useState, useEffect } from "react";
 import Card from "./components/card.jsx";
 
-const COLORS = ["#0f0", "#f00", "#00f", "#eeff00ff", "#00ffc9"];
+const COLORS = ["#0f0", "#f00", "#00f", "#eeff00ff", "#ff009b", "#fff"];
 
 const EXCLUDED_TITLES = new Set([
   "You Can See Everything",
@@ -33,7 +33,8 @@ function Span({ category, onSelect, isActive }) {
         border: "1px solid #f00",
         padding: "4px 10px",
         borderRadius: "6px",
-        fontFamily: "cursive",
+        fontFamily: '"sina"',
+        fontSize: "15px",
       }}
     >
       {category}
@@ -197,13 +198,16 @@ function App() {
         <p
           style={{
             textAlign: "center",
-            color: "rgb(0 255 53)",
-            fontFamily: '"sina"',
+            color: "rgb(233 255 0)",
+            fontFamily: "sina",
             fontSize: "27px",
             letterSpacing: "2px",
+            borderTop: "2px solid",
+            padding: "10px",
+            borderBottom: "2px solid",
           }}
         >
-          #$#$افتح النت يا ابن ال
+          #@$@#$افتح النت يا ابن ال
         </p>
       )}
 
