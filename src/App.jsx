@@ -198,12 +198,12 @@ function App() {
           style={{
             textAlign: "center",
             color: "rgb(0 255 53)",
-            fontFamily: '"alg"',
+            fontFamily: '"sina"',
             fontSize: "27px",
             letterSpacing: "2px",
           }}
         >
-          {error}
+          #$#$افتح النت يا ابن ال
         </p>
       )}
 
