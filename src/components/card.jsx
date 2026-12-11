@@ -1,6 +1,6 @@
 import "../css/card.css";
 
-function Card({ title, img, release, vote, id, colo }) {
+function Card({ title, img, release, vote, id, colo, overviewShow, overview }) {
   return (
     <>
       <div
@@ -37,9 +37,13 @@ function Card({ title, img, release, vote, id, colo }) {
           <p>
             <span>Vote: {vote} ⭐</span>
           </p>
-          {/* <p>
-            <span>{overview}</span>
-          </p> */}
+          {overviewShow ? (
+            <p>
+              <span>{overview}</span>
+            </p>
+          ) : (
+            <p>⏔</p>
+          )}
         </div>
       </div>
     </>

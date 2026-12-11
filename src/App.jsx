@@ -3,7 +3,7 @@ import Header from "./components/header.jsx";
 import { useState, useEffect } from "react";
 import Card from "./components/card.jsx";
 
-const COLORS = ["#0f0", "#f00", "#00f", "purple"];
+const COLORS = ["#0f0", "#f00", "#00f", "#eeff00ff", "#00ffc9"];
 
 const EXCLUDED_TITLES = new Set([
   "You Can See Everything",
@@ -74,7 +74,7 @@ function App() {
   const [meals, setMeals] = useState([]);
   const [areas, setAreas] = useState([]);
   const [selectedArea, setSelectedArea] = useState("All");
-  const [menuOpened, setMenuOpened] = useState(true);
+  const [menuOpened, setMenuOpened] = useState(false);
   const [cardColor, setCardColor] = useState(
     () => localStorage.getItem("color") || "#f00",
   );
@@ -140,6 +140,8 @@ function App() {
     };
   }, []);
 
+  const [overShow, setOverShow] = useState(false);
+
   const visibleMeals =
     selectedArea === "All"
       ? meals
@@ -174,9 +176,13 @@ function App() {
             border: "none",
             cursor: "pointer",
           }}
-          onClick={() => setMenuOpened((prev) => !prev)}
+          onClick={() => {
+            setMenuOpened((prev) => !prev);
+            setOverShow((prev) => !prev);
+            console.log(overShow);
+          }}
         >
-          {menuOpened ? "→" : "←"}
+          {menuOpened ? "←" : "→"}
         </button>
       </div>
 
@@ -196,6 +202,7 @@ function App() {
             id={film.id}
             overview={film.overview}
             title={film.title}
+            overviewShow={overShow}
             img={
               film.backdrop_path
                 ? `https://image.tmdb.org/t/p/w500${film.backdrop_path}`
