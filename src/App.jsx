@@ -13,10 +13,10 @@ const EXCLUDED_TITLES = new Set([
   "Scene",
 ]);
 
-function Wel() {
+function Wel({ colo }) {
   return (
     <h1 className="wel">
-      <span>💀 قناة حبيشة للإنتاج الإعلامي</span>
+      <span style={{ color: colo }}>💀 قناة حبيشة للإنتاج الإعلامي</span>
     </h1>
   );
 }
@@ -149,8 +149,8 @@ function App() {
 
   return (
     <>
-      <Header />
-      <Wel />
+      <Header colo={cardColor} />
+      <Wel colo={cardColor} />
 
       <div
         style={{
@@ -193,7 +193,19 @@ function App() {
       />
 
       {loading && <p style={{ textAlign: "center" }}>جاري التحميل...</p>}
-      {error && <p style={{ textAlign: "center", color: "#f00" }}>{error}</p>}
+      {error && (
+        <p
+          style={{
+            textAlign: "center",
+            color: "rgb(0 255 53)",
+            fontFamily: '"alg"',
+            fontSize: "27px",
+            letterSpacing: "2px",
+          }}
+        >
+          {error}
+        </p>
+      )}
 
       <div className="cards">
         {films.map((film) => (

@@ -1,13 +1,14 @@
 import { useState } from "react";
 import "../css/header.css";
 import vid from "../imgs/vid.mp4";
-export default function Header() {
+export default function Header({ colo }) {
   const [isOpen, setIsOpen] = useState(false);
   function toggle() {
     setIsOpen((prev) => !prev);
   }
+
   return (
-    <header>
+    <header style={{ borderBottom: `2px solid ${colo}` }}>
       <div className="cont">
         <span className="toggle-menu" onClick={toggle}>
           #
@@ -22,7 +23,10 @@ export default function Header() {
             style={{ width: "100%", borderRadius: "10px" }}
           ></video>
         </div>
-        <div className={isOpen ? "links links-on" : "links"}>
+        <div
+          className={isOpen ? "links links-on" : "links"}
+          style={{ color: colo }}
+        >
           <span>Home</span>
           <span>Restaurant</span>
           <span>About</span>

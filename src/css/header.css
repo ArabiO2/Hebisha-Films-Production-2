@@ -14,7 +14,6 @@
   user-select: none;
 }
 header {
-  border-bottom: 2px solid red;
   padding: 5px;
   position: sticky;
   top: 0;
@@ -55,7 +54,7 @@ header .cont .links span {
   cursor: pointer;
   font-weight: bold;
   font-family: "alg";
-  color: #f00;
+
   border: 2px solid;
   border-radius: 10px;
   padding: 10px;
