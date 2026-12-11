@@ -2,7 +2,8 @@ import "./css/App.css";
 import Header from "./components/header.jsx";
 import { useState, useEffect } from "react";
 import Card from "./components/card.jsx";
-
+import img from "./imgs/fav2.jpg";
+import Random from "./components/random.jsx";
 const COLORS = ["#0f0", "#f00", "#00f", "#eeff00ff", "#ff009b", "#fff"];
 
 const EXCLUDED_TITLES = new Set([
@@ -149,6 +150,7 @@ function App() {
   return (
     <>
       <Header colo={cardColor} />
+      <Random colo={cardColor} />
       <Wel colo={cardColor} />
 
       <div
@@ -191,20 +193,35 @@ function App() {
 
       {loading && <p style={{ textAlign: "center" }}>جاري التحميل...</p>}
       {error && (
-        <p
-          style={{
-            textAlign: "center",
-            color: "rgb(233 255 0)",
-            fontFamily: "sina",
-            fontSize: "27px",
-            letterSpacing: "2px",
-            borderTop: "2px solid",
-            padding: "10px",
-            borderBottom: "2px solid",
-          }}
+        <div
+          className="err"
+          style={{ width: "60%", padding: "10px", margin: "auto" }}
         >
-          #@$@#$افتح النت يا ابن ال
-        </p>
+          <div
+            className="image"
+            style={{ width: "100%", display: "flex", justifyContent: "center" }}
+          >
+            <img
+              src={img}
+              alt=""
+              style={{ width: "50%", borderRadius: "10px", margin: "auto" }}
+            />
+          </div>
+          <p
+            style={{
+              textAlign: "center",
+              color: "rgb(233 255 0)",
+              fontFamily: "sina",
+              fontSize: "27px",
+              letterSpacing: "2px",
+              borderTop: "2px solid",
+              padding: "10px",
+              borderBottom: "2px solid",
+            }}
+          >
+            #@$@#$افتح النت يا ابن ال
+          </p>
+        </div>
       )}
 
       <div className="cards">

@@ -1,7 +1,37 @@
 import "../css/card.css";
-import { useState } from "react";
-function Card({ title, img, release, vote, id, colo, overview }) {
+import { useState, useEffect } from "react";
+function Card({
+  title,
+  img,
+  release,
+  vote,
+  id,
+  colo,
+  overview,
+  type = "film",
+}) {
   const [overShow, setOverShow] = useState(false);
+
+  const storageKey = `fav_${type}_${id}`;
+  const [favorite, setfavorite] = useState(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      return saved !== null ? JSON.parse(saved) : false;
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(favorite));
+    } finally {
+      console.log("fi");
+    }
+  }, [storageKey, favorite]);
+
+  function toggleFavorite() {
+    setfavorite((prev) => !prev);
+  }
   return (
     <>
       <div
@@ -11,6 +41,24 @@ function Card({ title, img, release, vote, id, colo, overview }) {
         }}
       >
         <span
+          onClick={toggleFavorite}
+          style={{
+            padding: "15px",
+            borderRadius: "50%",
+            zIndex: "10",
+            position: "absolute",
+            right: "5px",
+            top: "5px",
+            color: "rgb(255, 0, 0)",
+            fontFamily: "alg",
+            transition: "1s",
+            border: "2px solid #fff",
+            backdropFilter: "blur(4px)",
+          }}
+        >
+          {favorite ? "💖" : "🤍"}
+        </span>
+        <span
           style={{
             padding: "15px",
             background: "#000",
@@ -18,6 +66,7 @@ function Card({ title, img, release, vote, id, colo, overview }) {
             zIndex: "10",
             position: "absolute",
             left: "5px",
+            cursor: "pointer",
             top: "5px",
             color: "#f00",
             fontFamily: "alg",

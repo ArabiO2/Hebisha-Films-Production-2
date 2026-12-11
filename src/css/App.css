@@ -119,3 +119,40 @@ body {
   cursor: pointer;
   height: 50px;
 }
+.random-imgs img {
+  width: 90%;
+  margin: auto;
+  border-radius: 10px;
+}
+
+@media (min-width: 650px) {
+  .random-imgs img {
+    width: 42% !important;
+  }
+}
+@media (min-width: 830px) {
+  .random-imgs img {
+    width: 30% !important;
+  }
+}
+@media (max-width: 490px) {
+  .random-imgs {
+    flex-direction: column;
+  }
+}
+@media (max-width: 490px) {
+  .err {
+    width: 80% !important;
+    & p {
+      font-size: 18px !important;
+    }
+  }
+}
+@media (min-width: 491px) and (max-width: 800px) {
+  .err {
+    width: 80% !important;
+    & p {
+      font-size: 22px !important;
+    }
+  }
+}
