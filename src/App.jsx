@@ -248,7 +248,7 @@ function App() {
           zIndex: "100",
           left: "50%",
           top: "60%",
-          width: "74%",
+          width: gift ? "74%" : "0",
           transform: "translate(-50%,-50%)",
           opacity: gift ? "1" : "0",
         }}

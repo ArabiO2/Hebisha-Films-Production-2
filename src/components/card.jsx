@@ -16,6 +16,8 @@ function Card({
   const [favorite, setfavorite] = useState(() => {
     try {
       const saved = localStorage.getItem(storageKey);
+      console.log(saved);
+
       return saved !== null ? JSON.parse(saved) : false;
     } catch {
       return false;
@@ -29,9 +31,6 @@ function Card({
     }
   }, [storageKey, favorite]);
 
-  function toggleFavorite() {
-    setfavorite((prev) => !prev);
-  }
   return (
     <>
       <div
@@ -41,7 +40,9 @@ function Card({
         }}
       >
         <span
-          onClick={toggleFavorite}
+          onClick={() => {
+            setfavorite((prev) => !prev);
+          }}
           style={{
             padding: "15px",
             borderRadius: "50%",
