@@ -3,6 +3,7 @@ import Header from "./components/header.jsx";
 import { useState, useEffect } from "react";
 import Card from "./components/card.jsx";
 import img from "./imgs/fav2.jpg";
+import tac from "./imgs/tac.jpg";
 import Random from "./components/random.jsx";
 const COLORS = ["#0f0", "#f00", "#00f", "#eeff00ff", "#ff009b", "#fff"];
 
@@ -43,6 +44,50 @@ function Span({ category, onSelect, isActive }) {
   );
 }
 
+function Clock({ colo, clockOpened }) {
+  const [min, setMin] = useState(0);
+  const [hour, setHour] = useState(0);
+  const [sec, setSec] = useState(0);
+  setInterval(() => {
+    setMin(new Date().getMinutes());
+    setHour(new Date().getHours());
+    setSec(new Date().getSeconds());
+  }, 1000);
+  let hours = String(hour % 12).padStart(2, "0");
+  let Mins = String(min).padStart(2, "0");
+  let secs = String(sec).padStart(2, "0");
+  return (
+    <div
+      className={clockOpened ? "clock clock-on" : "clock"}
+      style={{
+        top: "-91px",
+        padding: "13px",
+        position: "fixed",
+        border: `2px solid ${colo}`,
+        right: "0px",
+        width: "max-content",
+        backgroundColor: "#000",
+        borderRadius: "10px 0px 0px 10px",
+        zIndex: "102",
+        backdropFilter: "blur(10px)",
+      }}
+    >
+      <p
+        style={{
+          color: "#fff",
+
+          fontWeight: "bold",
+          margin: "0px",
+          fontSize: "20px",
+          fontFamily: '"on"',
+        }}
+      >
+        <span>{hours}</span> :<span>{Mins}</span> :<span> {secs} </span>
+      </p>
+    </div>
+  );
+}
+
 function Menu({ opened, selectedColor, onSelectColor }) {
   function switchColors(e) {
     const chosenColor = e.currentTarget.dataset.color;
@@ -77,6 +122,8 @@ function App() {
   const [areas, setAreas] = useState([]);
   const [selectedArea, setSelectedArea] = useState("All");
   const [menuOpened, setMenuOpened] = useState(false);
+  const [clockOpened, setclockOpened] = useState(false);
+  const [gift, setGift] = useState(false);
   const [cardColor, setCardColor] = useState(
     () => localStorage.getItem("color") || "#f00",
   );
@@ -150,8 +197,91 @@ function App() {
   return (
     <>
       <Header colo={cardColor} />
+      <Clock colo={cardColor} clockOpened={clockOpened} />
+      <button
+        type="button"
+        className="togg"
+        style={{
+          top: "150px",
+          right: 0,
+          borderRadius: "10px 0 0 10px",
+          cursor: "pointer",
+          zIndex: 200,
+        }}
+        onClick={(e) => {
+          e.preventDefault();
+          setclockOpened((prev) => !prev);
+        }}
+      >
+        ⌚
+      </button>
+      <div
+        className="laye"
+        style={{
+          filter: "blur(1px)",
+          width: gift ? "100%" : "0",
+          height: "100%",
+          backdropFilter: "blur(9px)",
+          position: "fixed",
+          top: "0",
+        }}
+      ></div>
+      <button
+        type="button"
+        className="togg"
+        style={{ top: "150px", left: 0, zIndex: "200" }}
+        onClick={(e) => {
+          e.preventDefault();
+          setGift((prev) => !prev);
+        }}
+      >
+        🎁
+      </button>
       <Random colo={cardColor} />
       <Wel colo={cardColor} />
+
+      <div
+        className="gift"
+        style={{
+          margin: "auto",
+          position: "fixed",
+          zIndex: "100",
+          left: "50%",
+          top: "60%",
+          width: "74%",
+          transform: "translate(-50%,-50%)",
+          opacity: gift ? "1" : "0",
+        }}
+      >
+        <div className="box" style={{ width: "80%", margin: "auto" }}>
+          <img src={tac} style={{ width: "100%", borderRadius: "20px" }} />
+        </div>
+        <p
+          style={{
+            padding: "10px",
+            color: "#0f0",
+            textAlign: "center",
+            fontWeight: "bold",
+            fontFamily: '"coop"',
+            letterSpacing: "2px",
+            borderBottom: "2px solid",
+            background: "#000",
+            borderTop: "2px solid",
+          }}
+        >
+          You've got big{" "}
+          <span
+            style={{
+              fontSize: "23px",
+              fontFamily: '"on"',
+              color: "#f00",
+              borderBottom: "2px solid",
+            }}
+          >
+            0
+          </span>
+        </p>
+      </div>
 
       <div
         style={{
@@ -184,13 +314,11 @@ function App() {
           <span>{menuOpened ? "←" : "→"}</span>
         </button>
       </div>
-
       <Menu
         opened={menuOpened}
         selectedColor={cardColor}
         onSelectColor={setCardColor}
       />
-
       {loading && <p style={{ textAlign: "center" }}>جاري التحميل...</p>}
       {error && (
         <div
@@ -223,7 +351,6 @@ function App() {
           </p>
         </div>
       )}
-
       <div className="cards">
         {films.map((film) => (
           <Card
