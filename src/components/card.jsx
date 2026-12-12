@@ -56,6 +56,7 @@ function Card({
             transition: "1s",
             border: "2px solid #fff",
             backdropFilter: "blur(4px)",
+            opacity: favorite ? "1" : "0.6",
           }}
         >
           {favorite ? "💖" : "🤍"}
