@@ -40,6 +40,7 @@ function Card({
         }}
       >
         <span
+          className="like"
           onClick={() => {
             setfavorite((prev) => !prev);
           }}
