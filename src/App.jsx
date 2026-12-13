@@ -218,7 +218,7 @@ function App() {
       <div
         className="laye"
         style={{
-width: '80%',
+width: gift ? '80%' : 0,
 height: '80%',
 backdropFilter: 'blur(99px)',
 position: 'fixed',
