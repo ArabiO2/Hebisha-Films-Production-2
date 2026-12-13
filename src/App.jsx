@@ -218,11 +218,16 @@ function App() {
       <div
         className="laye"
         style={{
-          width: gift ? "100%" : "0",
-          height: "100%",
-          backdropFilter: "blur(9px)",
-          position: "fixed",
-          top: "0",
+width: '80%',
+height: '80%',
+backdropFilter: 'blur(99px)',
+position: 'fixed',
+top: '55%',
+zIndex: '97',
+borderRadius: '10px',
+background: '#4b4b4b',
+left: '50%',
+transform: 'translate(-50%, -50%)'
         }}
       >
         <div
