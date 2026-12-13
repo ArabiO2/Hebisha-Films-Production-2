@@ -218,14 +218,56 @@ function App() {
       <div
         className="laye"
         style={{
-          filter: "blur(1px)",
           width: gift ? "100%" : "0",
           height: "100%",
           backdropFilter: "blur(9px)",
           position: "fixed",
           top: "0",
         }}
-      ></div>
+      >
+        <div
+          className="gift"
+          style={{
+            margin: "auto",
+            position: "fixed",
+            zIndex: "100",
+            left: "50%",
+            top: "60%",
+            width: gift ? "74%" : "0",
+            transform: "translate(-50%,-50%)",
+            opacity: gift ? "1" : "0",
+          }}
+        >
+          <div className="box" style={{ width: "80%", margin: "auto" }}>
+            <img src={tac} style={{ width: "100%", borderRadius: "20px" }} />
+          </div>
+          <p
+            style={{
+              padding: "10px",
+              color: "#0f0",
+              textAlign: "center",
+              fontWeight: "bold",
+              fontFamily: '"coop"',
+              letterSpacing: "2px",
+              borderBottom: "2px solid",
+              background: "#000",
+              borderTop: "2px solid",
+            }}
+          >
+            You've got big{" "}
+            <span
+              style={{
+                fontSize: "23px",
+                fontFamily: '"on"',
+                color: "#f00",
+                borderBottom: "2px solid",
+              }}
+            >
+              0
+            </span>
+          </p>
+        </div>
+      </div>
       <button
         type="button"
         className="togg"
@@ -239,49 +281,6 @@ function App() {
       </button>
       <Random colo={cardColor} />
       <Wel colo={cardColor} />
-
-      <div
-        className="gift"
-        style={{
-          margin: "auto",
-          position: "fixed",
-          zIndex: "100",
-          left: "50%",
-          top: "60%",
-          width: gift ? "74%" : "0",
-          transform: "translate(-50%,-50%)",
-          opacity: gift ? "1" : "0",
-        }}
-      >
-        <div className="box" style={{ width: "80%", margin: "auto" }}>
-          <img src={tac} style={{ width: "100%", borderRadius: "20px" }} />
-        </div>
-        <p
-          style={{
-            padding: "10px",
-            color: "#0f0",
-            textAlign: "center",
-            fontWeight: "bold",
-            fontFamily: '"coop"',
-            letterSpacing: "2px",
-            borderBottom: "2px solid",
-            background: "#000",
-            borderTop: "2px solid",
-          }}
-        >
-          You've got big{" "}
-          <span
-            style={{
-              fontSize: "23px",
-              fontFamily: '"on"',
-              color: "#f00",
-              borderBottom: "2px solid",
-            }}
-          >
-            0
-          </span>
-        </p>
-      </div>
 
       <div
         style={{
