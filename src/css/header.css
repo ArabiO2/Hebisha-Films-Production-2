@@ -51,16 +51,16 @@ header .cont .links {
   transition: 0.5s;
   padding: 8px;
 }
-header .cont .links span {
+header .cont .links a {
   cursor: pointer;
   font-weight: bold;
   font-family: "alg";
-
+  text-decoration: none;
   border: 2px solid;
   border-radius: 10px;
   padding: 10px;
 }
-header .cont .links span:hover {
+header .cont .links a:hover {
   transform: scale(0.9);
 }
 .toggle-menu {
@@ -85,7 +85,7 @@ header .cont .links span:hover {
     opacity: 0;
     z-index: -100;
   }
-  header .cont .links span {
+  header .cont .links a {
     text-align: center;
   }
   .toggle-menu {

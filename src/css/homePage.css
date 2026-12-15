@@ -1,0 +1,9 @@
+.wel span {
+  font-family: "ara";
+  margin: auto;
+  width: max-content;
+  padding: 15px;
+  display: block;
+  border: 2px solid currentColor;
+  border-radius: 50px;
+}

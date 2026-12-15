@@ -16,7 +16,6 @@ function Card({
   const [favorite, setfavorite] = useState(() => {
     try {
       const saved = localStorage.getItem(storageKey);
-      console.log(saved);
 
       return saved !== null ? JSON.parse(saved) : false;
     } catch {
@@ -26,9 +25,7 @@ function Card({
   useEffect(() => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(favorite));
-    } finally {
-      console.log("fi");
-    }
+    } catch {}
   }, [storageKey, favorite]);
 
   return (
@@ -55,6 +52,7 @@ function Card({
             fontFamily: "alg",
             transition: "1s",
             border: "2px solid #fff",
+            cursor: "pointer",
             backdropFilter: "blur(4px)",
             opacity: favorite ? "1" : "0.6",
           }}
@@ -102,11 +100,12 @@ function Card({
             </p>
           ) : (
             <p
+              style={{ textAlign: "center", fontFamily: '"mar"' }}
               onClick={() => {
                 setOverShow((prev) => !prev);
               }}
             >
-              ⏔
+              اضغط عالصورة
             </p>
           )}
         </div>
