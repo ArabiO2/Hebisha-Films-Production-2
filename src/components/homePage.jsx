@@ -21,6 +21,7 @@ export default function HomePage({ colo, favorites = [] }) {
   ]);
 
   const [films, setFilms] = useState([]);
+  const [fav, setFav] = useState([]);
   const [meals, setMeals] = useState([]);
   const [areas, setAreas] = useState([]);
   const [selectedArea, setSelectedArea] = useState("All");
@@ -68,6 +69,9 @@ export default function HomePage({ colo, favorites = [] }) {
         ];
 
         setFilms(cleanFilms);
+
+        setFav(films.filter((el) => {localStorage.getItem()}));
+
         setMeals(topMeals);
         setAreas(uniqueAreas);
       } catch (err) {

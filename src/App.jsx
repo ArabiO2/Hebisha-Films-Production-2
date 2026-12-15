@@ -74,109 +74,6 @@ function Clock({ colo, clockOpened }) {
   );
 }
 
-{
-  // const [gift, setGift] = useState(false);
-  // return (
-  //   <>
-  //     <Header colo={cardColor} />
-  //     <Clock colo={cardColor} clockOpened={clockOpened} />
-  //     <button
-  //       type="button"
-  //       className="togg"
-  //       style={{
-  //         top: "150px",
-  //         right: 0,
-  //         borderRadius: "10px 0 0 10px",
-  //         cursor: "pointer",
-  //         zIndex: 200,
-  //       }}
-  //       onClick={(e) => {
-  //         e.preventDefault();
-  //         setclockOpened((prev) => !prev);
-  //       }}
-  //     >
-  //       ⌚
-  //     </button>
-  //     <button
-  //       type="button"
-  //       className="togg"
-  //       style={{ top: "150px", left: 0, zIndex: "200" }}
-  //       onClick={(e) => {
-  //         e.preventDefault();
-  //         setGift((prev) => !prev);
-  //       }}
-  //     >
-  //       🎁
-  //     </button>
-  //     <Random colo={cardColor} />
-  //     <Wel colo={cardColor} />
-  //     {loading && <p style={{ textAlign: "center" }}>جاري التحميل...</p>}
-  // <div className="cards">
-  //   <div
-  //     className="spans"
-  //     style={{
-  //       padding: "20px",
-  //       color: "#f00",
-  //       display: "flex",
-  //       justifyContent: "center",
-  //       flexWrap: "wrap",
-  //       gap: "10px",
-  //     }}
-  //   >
-  //         <Span
-  //           category="All"
-  //           isActive={selectedArea === "All"}
-  //           onSelect={setSelectedArea}
-  //         />
-  //         {areas.map((area) => (
-  //           <Span
-  //             key={area}
-  //             category={area}
-  //             isActive={selectedArea === area}
-  //             onSelect={setSelectedArea}
-  //           />
-  //         ))}
-  //       </div>
-  //       {visibleMeals.map((meal) => (
-  //         <div
-  //           key={meal.idMeal}
-  //           className="card"
-  //           style={{
-  //             backgroundColor: cardColor,
-  //           }}
-  //         >
-  //           <span
-  //             style={{
-  //               padding: "15px",
-  //               background: "#000",
-  //               borderRadius: "10px",
-  //               zIndex: "10",
-  //               position: "absolute",
-  //               left: "5px",
-  //               top: "5px",
-  //               color: "#f00",
-  //               fontFamily: "alg",
-  //             }}
-  //           >
-  //             #{meal.idMeal}
-  //           </span>
-  //           <div className="image">
-  //             <img src={meal.strMealThumb} alt={meal.strMeal} />
-  //           </div>
-  //           <div className="info">
-  //             <p>
-  //               <span>{meal.strMeal}</span>
-  //             </p>
-  //             <p>
-  //               <span>{meal.strArea}</span>
-  //             </p>
-  //           </div>
-  //         </div>
-  //       ))}
-  //     </div>
-  //   </>
-  // );
-}
 function App() {
   const [favorites, setFavorites] = useState(() => {
     try {
@@ -186,6 +83,7 @@ function App() {
       return [];
     }
   });
+  
   useEffect(() => {
     localStorage.setItem("favs", JSON.stringify(favorites));
   }, [favorites]);

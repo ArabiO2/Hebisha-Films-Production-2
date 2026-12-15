@@ -27,7 +27,7 @@ export default function Header({ colo }) {
 
         <div className={isOpen ? "links links-on" : "links"}>
           <Link style={{ color: colo }} to={"/"}>
-            Home
+            Home 🏠
           </Link>
           <Link style={{ color: colo }} to={"/favorites"}>
             Favs ❤️‍🔥

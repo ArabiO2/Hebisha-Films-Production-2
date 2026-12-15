@@ -13,6 +13,7 @@ function Card({
   const [overShow, setOverShow] = useState(false);
 
   const storageKey = `fav_${type}_${id}`;
+
   const [favorite, setfavorite] = useState(() => {
     try {
       const saved = localStorage.getItem(storageKey);
