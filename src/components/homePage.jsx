@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import "../css/homePage.css";
 import Card from "./card.jsx";
 import img from "../imgs/fav2.jpg";
@@ -69,8 +69,6 @@ export default function HomePage({ colo, favorites = [] }) {
         ];
 
         setFilms(cleanFilms);
-
-        setFav(films.filter((el) => {localStorage.getItem()}));
 
         setMeals(topMeals);
         setAreas(uniqueAreas);

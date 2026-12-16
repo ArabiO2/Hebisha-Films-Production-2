@@ -74,6 +74,69 @@ function Clock({ colo, clockOpened }) {
   );
 }
 
+function Scroller() {
+  const [progress, setprogress] = useState("0");
+  window.addEventListener("scroll", () => {
+    const docHeight = document.documentElement.scrollHeight - innerHeight;
+    const scroll = window.scrollY;
+    setprogress(`${(scroll / docHeight) * 100}`);
+    console.log((scroll / docHeight) * 100);
+  });
+  return (
+    <div
+      className="scroll-div"
+      style={{
+        position: "fixed",
+        top: "0px",
+        left: "0px",
+        width: "100%",
+        height: "10px",
+        background: "#ff009b",
+      }}
+    >
+      <div
+        className="scroll-bar"
+        style={{
+          width: `${progress}%`,
+          height: "inherit",
+          background: "azure",
+        }}
+      ></div>
+    </div>
+  );
+}
+function Top() {
+  const [act, setAct] = useState(false);
+  window.addEventListener("scroll", () => {
+    const scr = window.scrollY;
+    if (scr > 55) {
+      setAct(true);
+    } else {
+      setAct(false);
+    }
+  });
+  return (
+    <button
+      type="button"
+      style={{
+        padding: "12px",
+        border: "none",
+        position: "fixed",
+        bottom: "14px",
+        right: "14px",
+        cursor: "pointer",
+        borderRadius: "50%",
+        transform: act ? "translatex(0)" : "translatex(200px)",
+      }}
+      onClick={() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+      }}
+    >
+      ⬆️
+    </button>
+  );
+}
+
 function App() {
   const [favorites, setFavorites] = useState(() => {
     try {
@@ -83,7 +146,7 @@ function App() {
       return [];
     }
   });
-  
+
   useEffect(() => {
     localStorage.setItem("favs", JSON.stringify(favorites));
   }, [favorites]);
@@ -105,6 +168,8 @@ function App() {
   return (
     <BrowserRouter>
       <Header colo={cardColor} />
+      <Scroller />
+      <Top />
       {/* <Toggle /> */}
       <Routes>
         <Route
