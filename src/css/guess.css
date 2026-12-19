@@ -1,0 +1,12 @@
+.inputs input.false {
+  background: #f00;
+  color: #000 !important;
+}
+.inputs input.true {
+  background: #0f0;
+  color: #000 !important;
+}
+.inputs input.med {
+  background: #00f;
+  color: #fff;
+}

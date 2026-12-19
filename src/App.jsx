@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import HomePage from "./components/homePage.jsx";
 import Settings from "./components/settings.jsx";
 import Favorites from "./components/favorites.jsx";
+import Play from "./components/play.jsx";
 // import img from "./imgs/fav2.jpg";
 // import tac from "./imgs/tac.jpg";
 // import Random from "./components/random.jsx";
@@ -80,7 +81,6 @@ function Scroller() {
     const docHeight = document.documentElement.scrollHeight - innerHeight;
     const scroll = window.scrollY;
     setprogress(`${(scroll / docHeight) * 100}`);
-    console.log((scroll / docHeight) * 100);
   });
   return (
     <div
@@ -105,7 +105,7 @@ function Scroller() {
     </div>
   );
 }
-function Top() {
+function Top({ colo }) {
   const [act, setAct] = useState(false);
   window.addEventListener("scroll", () => {
     const scr = window.scrollY;
@@ -124,15 +124,18 @@ function Top() {
         position: "fixed",
         bottom: "14px",
         right: "14px",
+        background: colo,
         cursor: "pointer",
-        borderRadius: "50%",
+        zIndex: "200",
+        borderRadius: "10px",
+        fontWeight: "bold",
         transform: act ? "translatex(0)" : "translatex(200px)",
       }}
       onClick={() => {
         window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
       }}
     >
-      ⬆️
+      ↥
     </button>
   );
 }
@@ -169,7 +172,7 @@ function App() {
     <BrowserRouter>
       <Header colo={cardColor} />
       <Scroller />
-      <Top />
+      <Top colo={cardColor} />
       {/* <Toggle /> */}
       <Routes>
         <Route
@@ -190,6 +193,7 @@ function App() {
           path="/settings"
           element={<Settings colo={cardColor} changecol={setCardColor} />}
         />
+        <Route path="/play" element={<Play colo={cardColor} />} />
         <Route path="*" element={<Navigate to={"/"} replace />} />
       </Routes>
     </BrowserRouter>

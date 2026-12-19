@@ -35,6 +35,9 @@ export default function Header({ colo }) {
           <Link style={{ color: colo }} to={"/settings"}>
             Settings ⚙️
           </Link>
+          <Link style={{ color: colo }} to={"/play"}>
+            Play 🎮🕹️
+          </Link>
         </div>
       </div>
     </header>
