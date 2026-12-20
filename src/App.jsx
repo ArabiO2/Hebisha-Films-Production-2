@@ -92,7 +92,7 @@ function Scroller() {
         width: "100%",
         height: "10px",
         background: "#ff009b",
-        zIndex:50,
+        zIndex: 50,
       }}
     >
       <div

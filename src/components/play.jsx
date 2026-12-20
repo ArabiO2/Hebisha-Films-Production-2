@@ -1,12 +1,14 @@
 import "../css/guess.css";
+import { useState } from "react";
 export default function Play({ colo }) {
-  const words = ["love", "faith", "hope", "omar", "wofe"];
+  const words = ["love", "faith", "hope", "omar", "play", "passion"];
 
   let gameWord = words[Math.floor(Math.random() * words.length)].toUpperCase();
   //   console.log(gameWord.split(""));
 
   function Input() {
     let width = "60px";
+    const [checked, setChecked] = useState(false);
     return (
       <input
         onChange={(e) => {
@@ -97,23 +99,47 @@ export default function Play({ colo }) {
             type="button"
             onClick={(e) => {
               let random = Math.floor(Math.random() * gameWord.length);
-              e.currentTarget.parentElement.previousElementSibling.children[
-                random
-              ].value = gameWord.split("")[random];
+              let inps =
+                e.currentTarget.parentElement.previousElementSibling.children;
+              let gameNum = gameWord.split("").length;
+              let empty = [];
+              for (let i = 0; i < gameNum; i++) {
+                if (!inps[i].value) {
+                  empty.push(inps[i]);
+                }
+              }
+              if (empty[random]) {
+                let ranInp = inps.item(random);
+                ranInp.value = gameWord.split("")[random];
+              }
             }}
           >
             Hint 🚁
           </button>
           <button
             onClick={(e) => {
+              let parent = e.currentTarget.parentElement.children;
               let inps =
                 e.currentTarget.parentElement.previousElementSibling.children;
+              for (let k = 0; k < parent.length; k++) {
+                parent[k].style.pointerEvents = "none";
+                for (let n = 0; n < inps.length; n++) {
+                  inps[n].style.pointerEvents = "none";
+                }
+              }
+
               let gameNum = gameWord.split("").length;
               for (let i = 0; i < gameNum; i++) {
                 if (inps[i].value.trim() == gameWord[i].trim()) {
                   inps[i].classList.add("true");
                 } else {
                   inps[i].classList.add("false");
+                }
+                if (
+                  gameWord.split("").includes(inps[i].value.trim()) &&
+                  inps[i].value.trim() != gameWord[i].trim()
+                ) {
+                  inps[i].classList.add("mid");
                 }
               }
             }}
@@ -130,6 +156,32 @@ export default function Play({ colo }) {
             type="button"
           >
             Check ✔️
+          </button>
+          <button
+            style={{
+              border: "none",
+              outline: "none",
+              padding: "10px",
+              borderRadius: "10px",
+              background: "#0f0",
+              fontWeight: "bold",
+              fontFamily: "'alg'",
+              cursor: "pointer",
+            }}
+            type="button"
+            onClick={(e) => {
+              let inps =
+                e.currentTarget.parentElement.previousElementSibling.children;
+              let classes = ["true", "false", "mid"];
+              for (let m = 0; m < inps.length; m++) {
+                inps[m].value = "";
+                for (let h = 0; h < classes.length; h++) {
+                  inps[m].classList.remove(classes[h]);
+                }
+              }
+            }}
+          >
+            Reset 💀
           </button>
         </div>
       </div>

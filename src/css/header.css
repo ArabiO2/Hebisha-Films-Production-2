@@ -104,10 +104,19 @@ header .cont .links a:hover {
     padding: 16px;
   }
 }
+@media (max-width: 651px) {
+  header .cont .links a {
+    text-align: center;
+    font-size: 13px;
+  }
 
+  .wel {
+    font-size: 21px;
+    padding: 16px;
+  }
+}
 .links-on {
   opacity: 1 !important;
   z-index: 100 !important;
   top: 58px !important;
-  /* display: flex !important; */
 }
