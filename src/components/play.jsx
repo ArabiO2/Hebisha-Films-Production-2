@@ -1,20 +1,35 @@
 import "../css/guess.css";
 import { useState } from "react";
+function Msg({ num, colo }) {
+  return (
+    <div className="msg-div">
+      <p
+        className="msg-p"
+        style={{
+          color: "#fff",
+          padding: "10px",
+          margin: "10px auto",
+          width: "max-content",
+          fontSize: "20px",
+          fontWeight: "bold",
+          fontFamily: "'alg'",
+          borderBottom: `2px solid ${colo}`,
+        }}
+      >
+        Your score: {num} 💫
+      </p>
+    </div>
+  );
+}
 export default function Play({ colo }) {
-  const words = ["love", "faith", "hope", "omar", "play", "passion"];
-
-  let gameWord = words[Math.floor(Math.random() * words.length)].toUpperCase();
-  //   console.log(gameWord.split(""));
-
   function Input() {
     let width = "60px";
-    const [checked, setChecked] = useState(false);
+
     return (
       <input
         onChange={(e) => {
           if (!e.currentTarget.nextElementSibling) return;
           e.currentTarget.nextElementSibling.focus();
-          console.log(e.currentTarget.nextElementSibling);
         }}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") {
@@ -25,7 +40,9 @@ export default function Play({ colo }) {
             if (e.currentTarget.previousElementSibling)
               e.currentTarget.previousElementSibling.focus();
           }
-          //   console.log(e.key);
+          if (e.key === "Enter") {
+            e.currentTarget.parentElement.nextElementSibling.children[1].click();
+          }
         }}
         type="text"
         maxLength={1}
@@ -45,9 +62,16 @@ export default function Play({ colo }) {
       />
     );
   }
+
+  const words = ["love", "faith", "hope", "omar", "play", "passion"];
+
+  let [gameWord, setGameWord] = useState(
+    words[Math.floor(Math.random() * words.length)].toUpperCase(),
+  );
   return (
     <>
       <div className="counter">
+        {/* {<Msg num={succ} colo={colo} />} */}
         <h2
           style={{
             color: colo,
@@ -98,51 +122,67 @@ export default function Play({ colo }) {
             }}
             type="button"
             onClick={(e) => {
-              let random = Math.floor(Math.random() * gameWord.length);
               let inps =
                 e.currentTarget.parentElement.previousElementSibling.children;
               let gameNum = gameWord.split("").length;
-              let empty = [];
+              let emptyIndexes = [];
+
               for (let i = 0; i < gameNum; i++) {
-                if (!inps[i].value) {
-                  empty.push(inps[i]);
+                if (!inps[i].value.trim()) {
+                  emptyIndexes.push(i);
                 }
               }
-              if (empty[random]) {
-                let ranInp = inps.item(random);
-                ranInp.value = gameWord.split("")[random];
-              }
+              if (emptyIndexes.length == 0) return;
+
+              let ranInp = Math.floor(Math.random() * emptyIndexes.length);
+              let targetIndex = emptyIndexes[ranInp];
+              inps[targetIndex].value = gameWord.split("")[targetIndex];
             }}
           >
             Hint 🚁
           </button>
           <button
+            style={{
+              border: "none",
+              outline: "none",
+              padding: "10px",
+              borderRadius: "10px",
+              background: "#00f",
+              fontWeight: "bold",
+              fontFamily: "'alg'",
+              color: "#fff",
+              cursor: "pointer",
+            }}
+            type="button"
             onClick={(e) => {
-              let parent = e.currentTarget.parentElement.children;
               let inps =
                 e.currentTarget.parentElement.previousElementSibling.children;
-              for (let k = 0; k < parent.length; k++) {
-                parent[k].style.pointerEvents = "none";
-                for (let n = 0; n < inps.length; n++) {
-                  inps[n].style.pointerEvents = "none";
-                }
-              }
 
               let gameNum = gameWord.split("").length;
               for (let i = 0; i < gameNum; i++) {
-                if (inps[i].value.trim() == gameWord[i].trim()) {
+                if (inps[i].value.toUpperCase() == gameWord[i].toUpperCase()) {
                   inps[i].classList.add("true");
-                } else {
+                }
+                if (inps[i].value.toUpperCase() != gameWord[i].toUpperCase()) {
                   inps[i].classList.add("false");
                 }
                 if (
-                  gameWord.split("").includes(inps[i].value.trim()) &&
-                  inps[i].value.trim() != gameWord[i].trim()
+                  gameWord.split("").includes(inps[i].value.toUpperCase()) &&
+                  inps[i].value.toUpperCase() != gameWord[i].toUpperCase()
                 ) {
                   inps[i].classList.add("mid");
                 }
+                inps[i].style.pointerEvents = "none";
               }
+              // e.currentTarget.nextElementSibling.style.pointerEvents = "none";
+              e.currentTarget.previousElementSibling.style.pointerEvents =
+                "none";
+              e.currentTarget.style.pointerEvents = "none";
             }}
+          >
+            Check ✔️
+          </button>
+          <button
             style={{
               border: "none",
               outline: "none",
@@ -154,34 +194,30 @@ export default function Play({ colo }) {
               cursor: "pointer",
             }}
             type="button"
-          >
-            Check ✔️
-          </button>
-          <button
-            style={{
-              border: "none",
-              outline: "none",
-              padding: "10px",
-              borderRadius: "10px",
-              background: "#0f0",
-              fontWeight: "bold",
-              fontFamily: "'alg'",
-              cursor: "pointer",
-            }}
-            type="button"
             onClick={(e) => {
+              setGameWord(
+                words[Math.floor(Math.random() * words.length)].toUpperCase(),
+              );
               let inps =
                 e.currentTarget.parentElement.previousElementSibling.children;
+
               let classes = ["true", "false", "mid"];
               for (let m = 0; m < inps.length; m++) {
                 inps[m].value = "";
+                if (e.currentTarget.parentElement.children[m]) {
+                  e.currentTarget.parentElement.children[
+                    m
+                  ].style.pointerEvents = "auto";
+                }
+                inps[m].style.pointerEvents = "auto";
                 for (let h = 0; h < classes.length; h++) {
                   inps[m].classList.remove(classes[h]);
                 }
               }
+              inps[0].focus();
             }}
           >
-            Reset 💀
+            Replay 💀
           </button>
         </div>
       </div>

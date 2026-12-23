@@ -189,15 +189,16 @@ body {
   cursor: pointer;
 }
 ::-webkit-scrollbar {
-  background-color: rgb(255, 255, 255);
   width: 10px;
-
-  background: #ff4a00;
+  background: #000;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  border-left: 2px solid red;
 }
 ::-webkit-scrollbar-thumb {
-  background: #e8c19a;
-  width: 80%;
-  margin: auto;
+  background: #fff900;
+  width: 90%;
   cursor: pointer;
   border-radius: 20px;
 }
