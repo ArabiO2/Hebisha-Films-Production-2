@@ -103,7 +103,26 @@
   font-family: "coop";
   src: url("../fonts/coop.TTF");
 }
-
+@font-face {
+  font-family: "ptg";
+  src: url("../fonts/ptg.otf");
+}
+@font-face {
+  font-family: "curl";
+  src: url("../fonts/curl.TTF");
+}
+@font-face {
+  font-family: "raul";
+  src: url("../fonts/raul.otf");
+}
+@font-face {
+  font-family: "chanc";
+  src: url("../fonts/chanc.TTF");
+}
+@font-face {
+  font-family: "joker";
+  src: url("../fonts/joker.TTF");
+}
 body {
   background-color: #000;
   padding: 0;
@@ -197,7 +216,7 @@ body {
   border-left: 2px solid red;
 }
 ::-webkit-scrollbar-thumb {
-  background: #fff900;
+  background: #ff0029;
   width: 90%;
   cursor: pointer;
   border-radius: 20px;

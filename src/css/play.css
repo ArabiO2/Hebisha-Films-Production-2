@@ -1,0 +1,70 @@
+.inputs input.false {
+  background: #f00;
+  color: #000 !important;
+}
+.inputs input.true {
+  background: #0f0;
+  color: #000 !important;
+}
+.inputs input.mid {
+  background: #00f;
+  color: #fff;
+}
+.ins {
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-direction: column;
+  width: max-content;
+  margin: auto;
+  border-radius: 20px;
+  border: 3px solid #f00;
+}
+.box {
+  display: flex;
+  justify-content: flex-start;
+  padding: 10px;
+  align-items: center;
+  border-left: 3px solid #fff;
+}
+.box p {
+  padding: 5px;
+  margin-left: 13px;
+  color: rgb(255, 255, 255);
+  font-family: "chanc";
+  font-size: 18px;
+}
+.box input {
+  font-family: on;
+  border-radius: 8px;
+  text-align: center;
+  outline: none;
+  color: rgb(0, 0, 0);
+  padding: 10px;
+  width: 60px;
+  font-size: 20px;
+  outline: none;
+  border: none;
+  height: 60px;
+}
+
+h2 {
+  color: rgb(255, 0, 155);
+  padding: 10px;
+  font-family: sina;
+  letter-spacing: 2px;
+  text-align: center;
+}
+h3 {
+  padding: 5px;
+  color: rgb(255, 255, 255);
+  text-align: center;
+  font-family: chanc;
+  border-bottom: 2px solid;
+  width: max-content;
+  margin: 10px auto;
+}
+body {
+  padding-bottom: 30px;
+}

@@ -1,26 +1,6 @@
-import "../css/guess.css";
+import "../css/play.css";
 import { useState } from "react";
-function Msg({ num, colo }) {
-  return (
-    <div className="msg-div">
-      <p
-        className="msg-p"
-        style={{
-          color: "#fff",
-          padding: "10px",
-          margin: "10px auto",
-          width: "max-content",
-          fontSize: "20px",
-          fontWeight: "bold",
-          fontFamily: "'alg'",
-          borderBottom: `2px solid ${colo}`,
-        }}
-      >
-        Your score: {num} 💫
-      </p>
-    </div>
-  );
-}
+
 export default function Play({ colo }) {
   function Input() {
     let width = "60px";
@@ -43,6 +23,9 @@ export default function Play({ colo }) {
           if (e.key === "Enter") {
             e.currentTarget.parentElement.nextElementSibling.children[1].click();
           }
+          if (e.key === "r") {
+            e.currentTarget.parentElement.nextElementSibling.children[2].click();
+          }
         }}
         type="text"
         maxLength={1}
@@ -63,11 +46,37 @@ export default function Play({ colo }) {
     );
   }
 
-  const words = ["love", "faith", "hope", "omar", "play", "passion"];
-
-  let [gameWord, setGameWord] = useState(
-    words[Math.floor(Math.random() * words.length)].toUpperCase(),
+  const words = {
+    love: "A deep feeling of affection and care for someone.",
+    faith: "Strong trust or belief in someone or something.",
+    hope: "A feeling of expectation and desire for something good to happen.",
+    omar: "The name of the awesome developer who built this game!",
+    play: "To engage in an activity for fun and enjoyment.",
+    passion: "A very strong feeling of enthusiasm or excitement for something.",
+    dream: "A series of thoughts or goals you imagine achieving.",
+    music: "Sounds combined in a way that creates rhythm and melody.",
+    cinema: "The art or place of watching movies on a big screen.",
+    camera: "A device used to capture photos or record videos.",
+    react: "A popular JavaScript library for building user interfaces.",
+    coding: "The process of writing instructions for computers.",
+    coffee: "A dark hot drink that helps people stay awake and focused.",
+    future: "The time that is yet to come after the present.",
+    mirror:
+      "A reflective surface that shows an image of what is in front of it.",
+    shadow: "A dark shape created when something blocks the light.",
+    bridge: "A structure built to cross over water, a road, or a gap.",
+    planet: "A large round object in space that orbits a star.",
+    forest: "A large area covered closely with trees and wildlife.",
+    smile: "A facial expression showing happiness or friendliness.",
+  };
+  let keys = Object.keys(words);
+  const [gameWord, setGameWord] = useState(
+    keys[Math.floor(Math.random() * keys.length)].toUpperCase(),
   );
+
+  let description = words[gameWord.toLowerCase()];
+  let hints = 2;
+
   return (
     <>
       <div className="counter">
@@ -83,6 +92,20 @@ export default function Play({ colo }) {
         >
           Guess Words Game
         </h2>
+
+        <h3
+          style={{
+            padding: "5px",
+            color: "rgb(255, 255, 255)",
+            textAlign: "center",
+            fontFamily: '"joker"',
+            borderBottom: "2px solid",
+            width: "max-content",
+            margin: "10px auto",
+          }}
+        >
+          {description}
+        </h3>
         <div
           className="inputs"
           style={{
@@ -94,8 +117,8 @@ export default function Play({ colo }) {
             alignItems: "center",
           }}
         >
-          {gameWord.split("").map((el) => (
-            <Input key={gameWord.split("").indexOf(el)} />
+          {gameWord.split("").map((el, index) => (
+            <Input key={`${el}-${index}`} />
           ))}
         </div>
         <div
@@ -122,6 +145,8 @@ export default function Play({ colo }) {
             }}
             type="button"
             onClick={(e) => {
+              if (hints <= 0) return;
+
               let inps =
                 e.currentTarget.parentElement.previousElementSibling.children;
               let gameNum = gameWord.split("").length;
@@ -137,6 +162,7 @@ export default function Play({ colo }) {
               let ranInp = Math.floor(Math.random() * emptyIndexes.length);
               let targetIndex = emptyIndexes[ranInp];
               inps[targetIndex].value = gameWord.split("")[targetIndex];
+              hints--;
             }}
           >
             Hint 🚁
@@ -196,7 +222,7 @@ export default function Play({ colo }) {
             type="button"
             onClick={(e) => {
               setGameWord(
-                words[Math.floor(Math.random() * words.length)].toUpperCase(),
+                keys[Math.floor(Math.random() * keys.length)].toUpperCase(),
               );
               let inps =
                 e.currentTarget.parentElement.previousElementSibling.children;
@@ -219,6 +245,63 @@ export default function Play({ colo }) {
           >
             Replay 💀
           </button>
+        </div>
+      </div>
+      <h3
+        style={{
+          padding: "5px",
+          color: "rgb(255, 255, 255)",
+          textAlign: "center",
+          fontFamily: '"chanc"',
+          borderBottom: "2px solid",
+          width: "max-content",
+          margin: "10px auto",
+        }}
+      >
+        How To Play ⛑️
+      </h3>
+      <div
+        className="ins"
+        style={{
+          padding: "10px",
+          display: "flex",
+          justifyContent: "center",
+          gap: "30px",
+          flexDirection: "column",
+        }}
+      >
+        <div className="box">
+          <p>2 Hints Only Alowed</p>
+        </div>
+        <div className="box">
+          <p>press ( R ) To Retake</p>
+        </div>
+        <div className="box">
+          <p>press ( Enter ) To Check</p>
+        </div>
+        <div className="box">
+          <input
+            type="text"
+            maxLength={1}
+            style={{
+              background: "#0f0",
+            }}
+          />
+          <p>True Guess 🔥🔥</p>
+        </div>
+        <div className="box">
+          <input
+            type="text"
+            maxLength={1}
+            style={{
+              background: "#00f",
+            }}
+          />
+          <p>True Guess , Wrong Place 🔥🔥</p>
+        </div>
+        <div className="box">
+          <input type="text" maxLength={1} style={{ background: "#f00" }} />
+          <p>Wrong Guess 🔥🔥</p>
         </div>
       </div>
     </>
