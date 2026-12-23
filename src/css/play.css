@@ -55,14 +55,15 @@ h2 {
   font-family: sina;
   letter-spacing: 2px;
   text-align: center;
+  max-width: -webkit-fill-available;
 }
 h3 {
-  padding: 5px;
+  padding: 11px;
   color: rgb(255, 255, 255);
   text-align: center;
   font-family: chanc;
   border-bottom: 2px solid;
-  width: max-content;
+  max-width: -webkit-fill-available;
   margin: 10px auto;
 }
 body {
