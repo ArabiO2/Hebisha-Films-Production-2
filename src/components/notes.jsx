@@ -15,7 +15,7 @@ export default function Favorites() {
     <>
       <h3>Notes 📒</h3>
 
-      <div className="inputs">
+      <div className="inputs-notes">
         <textarea type="text" id="area" placeholder="Enter A Note" />
         <div className="btns">
           <button
