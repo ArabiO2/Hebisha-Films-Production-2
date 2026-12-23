@@ -10,6 +10,9 @@
   background: #00f;
   color: #fff;
 }
+.inputs {
+  flex-direction: row;
+}
 .ins {
   padding: 10px;
   display: flex;
