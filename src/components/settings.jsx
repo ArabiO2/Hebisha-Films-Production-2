@@ -26,8 +26,9 @@ export default function Settings({ colo, changecol }) {
           gap: "20px",
         }}
       >
-        {colors.map((col) => (
+        {colors.map((col, index) => (
           <button
+            key={index}
             onClick={(e) => {
               changecol(col);
               localStorage.setItem(

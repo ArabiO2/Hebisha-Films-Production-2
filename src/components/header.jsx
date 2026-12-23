@@ -29,8 +29,8 @@ export default function Header({ colo }) {
           <Link style={{ color: colo }} to={"/"}>
             Home 🏠
           </Link>
-          <Link style={{ color: colo }} to={"/favorites"}>
-            Favs ❤️‍🔥
+          <Link style={{ color: colo }} to={"/notes"}>
+            📒 & 📉
           </Link>
           <Link style={{ color: colo }} to={"/settings"}>
             Settings ⚙️

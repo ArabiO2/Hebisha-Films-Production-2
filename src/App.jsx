@@ -4,32 +4,11 @@ import Header from "./components/header.jsx";
 import { useState, useEffect } from "react";
 import HomePage from "./components/homePage.jsx";
 import Settings from "./components/settings.jsx";
-import Favorites from "./components/favorites.jsx";
+import Notes from "./components/notes.jsx";
 import Play from "./components/play.jsx";
 // import img from "./imgs/fav2.jpg";
 // import tac from "./imgs/tac.jpg";
 // import Random from "./components/random.jsx";
-
-function Span({ category, onSelect, isActive }) {
-  return (
-    <button
-      type="button"
-      onClick={() => onSelect(category)}
-      style={{
-        cursor: "pointer",
-        background: isActive ? "#f00" : "transparent",
-        color: isActive ? "#000" : "#f00",
-        border: "1px solid #f00",
-        padding: "4px 10px",
-        borderRadius: "6px",
-        fontFamily: '"sina"',
-        fontSize: "15px",
-      }}
-    >
-      {category}
-    </button>
-  );
-}
 
 function Clock({ colo, clockOpened }) {
   const [min, setMin] = useState(0);
@@ -180,16 +159,7 @@ function App() {
           path="/"
           element={<HomePage colo={cardColor} ontoggleFavs={toggleFavs} />}
         />
-        <Route
-          path="/favorites"
-          element={
-            <Favorites
-              colo={cardColor}
-              favorites={favorites}
-              ontoggleFavs={toggleFavs}
-            />
-          }
-        />
+        <Route path="/notes" element={<Notes colo={cardColor} />} />
         <Route
           path="/settings"
           element={<Settings colo={cardColor} changecol={setCardColor} />}
