@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import "../css/notes.css";
-export default function Notes() {
+export default function Notes({ colo }) {
+  console.log(colo);
+
   const [notes, setNotes] = useState(
     JSON.parse(localStorage.getItem("notes")) || [],
   );
@@ -72,13 +74,25 @@ export default function Notes() {
           </button>
         </div>
       </div>
-      <div className="notes">
+      <div className="notes" style={{ background: colo }}>
         {notes.length > 0 &&
           notes.map((note, index) => (
             <div className="note" key={index}>
               <div className="noteBody">
-                <p>{note.text}</p>
-                <p>{note.date}</p>
+                <p
+                  style={{
+                    color: colo === "#fff" ? "#000" : "#fff",
+                  }}
+                >
+                  {note.text}
+                </p>
+                <p
+                  style={{
+                    color: colo === "#fff" ? "#000" : "#fff",
+                  }}
+                >
+                  {note.date}
+                </p>
               </div>
               <div className="change">
                 <div className="up">
