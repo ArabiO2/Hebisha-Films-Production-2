@@ -15,38 +15,50 @@
   justify-content: center;
 }
 .notes .note {
-  border-left: 4px solid #fff;
+  border-bottom: 3px solid #fff;
   border-radius: 25px;
   padding: 3px;
   padding-left: 16px;
   border-top: 3px solid #fff;
   position: relative;
+  display: flex;
+  justify-content: space-between;
 }
 .note p {
   letter-spacing: 1px;
   text-transform: capitalize;
   color: #fff;
+  word-wrap: break-word;
+  word-break: break-all;
 }
 
-.note span.del {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
+.note .change span.del {
   cursor: pointer;
   border: 2px solid;
   padding: 4px;
   border-radius: 8px;
 }
-.note span.id {
+.note .change span.id {
   padding: 5px;
   background: #fff;
   border-radius: 7px;
   color: #000;
   font-size: 12px;
   margin-right: 4px;
-  position: absolute;
-  right: 10px;
-  top: 10px;
+}
+.note .change span.edit {
+  padding: 9px;
+  background: #f00;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.note .change {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: center;
+  align-items: center;
 }
 
 .inputs-notes {
@@ -81,4 +93,7 @@
   outline: none;
   cursor: pointer;
   flex: 1;
+}
+.inputs-notes .btns button:hover {
+  transform: scale(0.9);
 }
